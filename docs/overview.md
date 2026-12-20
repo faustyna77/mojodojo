@@ -1,8 +1,5 @@
 # Overview
 
-TouchBot connects six capacitive electrodes on an ESP32 to a two-joint MuJoCo robot simulation. The firmware emits a compact serial frame; the Python controller translates each frame into motion commands.
+Touch Piano connects six ESP32 capacitive electrodes to a playable Three.js piano. A browser renders the keys and synthesizes polyphonic sound through Web Audio. Screen touch, mouse and keyboard work without an ESP32.
 
-The project has two runtime parts:
-
-- ESP32 firmware samples the touch channels and publishes their states over USB serial.
-- `TouchBot/main.py` reads the serial stream and controls the MuJoCo model.
+The ESP32 streams raw readings and binary states over USB; Web Serial reads them directly without a Python bridge. Raw signal level controls note volume. Capacitive signal is not a calibrated measure of physical pressure.

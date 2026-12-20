@@ -1,21 +1,45 @@
-# TouchBot
+# Touch Piano
 
-TouchBot uses six ESP32 capacitive-touch electrodes to control a two-joint MuJoCo robot simulation over USB serial.
+Interaktywne pianino 3D w Three.js zastępujące symulację robota Franka w MuJoCo. Graj dotykiem, myszą, klawiaturą lub sześcioma elektrodami ESP32. Dźwięk jest syntezowany lokalnie przez Web Audio; poziom sygnału elektrody steruje głośnością nuty. Można grać akordy.
 
-## Quick start
+## Uruchomienie
 
-1. Read [setup](docs/setup.md).
-2. Build and flash the ESP32 firmware as described in [build and flash](docs/build-and-flash.md).
-3. Install the host dependencies and clone MuJoCo Menagerie beside this repository.
-4. Set the serial device path in `TouchBot/main.py` and run the controller.
+Wymagany Node.js 22.12+ (lub 20.19+).
 
-## Documentation
+```sh
+npm install
+npm run dev
+```
 
-- [Overview](docs/overview.md) and [architecture](docs/architecture.md)
-- [Hardware](docs/hardware.md) and [electrode mapping](docs/pinout.md)
-- [Firmware behavior](docs/firmware.md) and [serial protocol](docs/serial-protocol.md)
-- [Simulator dependency](docs/simulator.md) and [host controller](docs/controller.md)
-- [Runtime and diagnostics](docs/runtime.md), [diagnostics](docs/diagnostics.md), and [troubleshooting](docs/troubleshooting.md)
-- [Safety notes](docs/safety.md) and [repository layout](docs/repository-layout.md)
+Otwórz adres localhost podany przez Vite. Nie otwieraj pliku HTML bezpośrednio. MuJoCo, modele Menagerie i pakiety Pythona nie są już potrzebne. Dawne `python3 TouchBot/main.py` uruchamia teraz ten sam serwer Vite.
 
-The large `mujoco_menagerie/` checkout and local Python virtual environments are intentionally excluded from Git.
+- **Ekran:** dotknij klawisza 3D; bliżej dolnej krawędzi klawisza dźwięk jest głośniejszy. Przeciągaj palcem po klawiszach, używaj wielu palców lub przycisków nut pod pianinem. Rysik korzysta z nacisku zgłaszanego przez urządzenie.
+- **Klawiatura:** A W S E D F T G Y H U J K odpowiada C4–C5, z półtonami.
+- **ESP32:** kliknij „Podłącz ESP32” w Chrome/Edge na komputerze i wybierz port USB. Web Serial wymaga localhost lub HTTPS. Zamknij monitor portu szeregowego przed połączeniem. Dźwięk włącza się po pierwszej interakcji.
+
+## Elektrody i dynamika
+
+| GPIO | Kanał ESP32 | Nuta |
+| --- | --- | --- |
+| 4 | T0 | C4 |
+| 13 | T4 | D4 |
+| 14 | T6 | E4 |
+| 27 | T7 | F4 |
+| 32 | T9 | G4 |
+| 33 | T8 | A4 |
+
+Firmware wysyła `RAW: v0, v1, v2, v3, v4, v5` oraz `T,0,1,0,0,0,0` z szybkością 115200 baud. Dla ESP32 V1 mniejszy odczyt oznacza większy sygnał dotyku. Poziom jest wyliczany jako `(próg - odczyt) / próg`, ograniczony do 0–1, z minimalną głośnością 8% po przekroczeniu progu. Domyślny próg 500 można zmienić suwakiem w aplikacji. To pomiar pojemności, nie skalibrowany pomiar siły nacisku.
+
+Dotychczasowy firmware (200 ms) również działa. Wersja w tym repozytorium wysyła pomiary co 20 ms, aby zmniejszyć opóźnienie gry. Wgraj ją zgodnie z [instrukcją](docs/build-and-flash.md). Same ramki `T` działają ze stałą dynamiką 65%. Brak poprawnych ramek przez ponad 600 ms, rozłączenie USB lub utrata fokusu wycisza nuty. Po powrocie do okna kolejne pomiary ESP32 ponownie uruchamiają trzymane nuty.
+
+## Weryfikacja i budowanie
+
+```sh
+npm test
+npm run test:e2e
+npm run build
+```
+
+Przed pierwszym testem przeglądarkowym zainstaluj Chromium: `npx playwright install chromium`. Wynik produkcyjny znajduje się w `dist/`.
+
+Dokumentacja: [architektura](docs/architecture.md), [protokół](docs/serial-protocol.md), [sprzęt](docs/hardware.md), [rozwiązywanie problemów](docs/troubleshooting.md).

@@ -1,5 +1,5 @@
-# Safety
+# Hardware notes
 
-Test the touch threshold and electrode wiring before using the controller with any physical hardware. The program is designed for the MuJoCo simulation and does not provide safety controls for a physical robot.
+Use the ESP32's capacitive inputs and electrode mapping in [pinout](pinout.md). Keep wiring short and tune the threshold for your electrode material and environment.
 
-Keep the serial device path explicit and stop the host process before reconnecting or reflashing the ESP32.
+Close the browser's serial connection before flashing firmware or opening a serial monitor. The application is a musical instrument and no longer sends robot movement commands.

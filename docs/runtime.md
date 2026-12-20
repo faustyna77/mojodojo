@@ -1,5 +1,5 @@
 # Runtime behavior
 
-The host process keeps an input buffer for serial data and processes complete newline-delimited frames. The buffer is capped at 4096 bytes to avoid unbounded growth when input is corrupted.
+The browser handles newline-delimited RAW and T frames and limits incomplete lines to 4096 characters. Valid raw readings take priority over T states for 300 ms, allowing both frame types from existing firmware to coexist. Invalid and diagnostic lines do not refresh the watchdog.
 
-If a valid frame is not received for `TIMEOUT` seconds, all control states are reset to zero. This prevents stale serial input from continuing robot movement.
+If no valid frame arrives for more than 600 ms, electrode voices are released. USB disconnect also releases them and closes the port. Focus loss and document hiding release all notes. Audio starts only after a user gesture. Multiple independent input sources can hold the same note.

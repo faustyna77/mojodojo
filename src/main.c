@@ -16,16 +16,16 @@
 // Prog z poprzedniego, dzialajacego programu
 #define TOUCH_THRESHOLD 500
 
-// Odczyt co 200 ms
-#define SAMPLE_PERIOD_MS 200
+// Odczyt co 20 ms: mala latencja podczas gry na pianinie
+#define SAMPLE_PERIOD_MS 20
 
 // Kolejnosc:
-// GPIO4  -> lewo
-// GPIO13 -> prawo
-// GPIO14 -> gora
-// GPIO27 -> dol
-// GPIO32 -> zamknij chwytak
-// GPIO33 -> otworz chwytak
+// GPIO4  -> C4
+// GPIO13 -> D4
+// GPIO14 -> E4
+// GPIO27 -> F4
+// GPIO32 -> G4
+// GPIO33 -> A4
 
 // Numery kanalow dotykowych ESP32,
 // a nie numery GPIO!
@@ -73,15 +73,15 @@ void app_main(void)
 {
     printf("\n");
     printf("============================\n");
-    printf(" TouchBot - 6 elektrod ESP32\n");
+    printf(" Touch Piano - 6 elektrod ESP32\n");
     printf("============================\n");
 
-    printf("GPIO4  -> LEWO\n");
-    printf("GPIO13 -> PRAWO\n");
-    printf("GPIO14 -> GORA\n");
-    printf("GPIO27 -> DOL\n");
-    printf("GPIO32 -> ZAMKNIJ\n");
-    printf("GPIO33 -> OTWORZ\n\n");
+    printf("GPIO4  -> C4\n");
+    printf("GPIO13 -> D4\n");
+    printf("GPIO14 -> E4\n");
+    printf("GPIO27 -> F4\n");
+    printf("GPIO32 -> G4\n");
+    printf("GPIO33 -> A4\n\n");
 
     // -------------------------------------
     // 1. Konfiguracja probkowania
@@ -227,9 +227,9 @@ void app_main(void)
             values[5]
         );
 
-        // Ramka dla programu Python
+        // Ramka stanow dla pianina (zgodna ze starszym protokolem)
         // Kolejnosc:
-        // lewo, prawo, gora, dol, zamknij, otworz
+        // C4, D4, E4, F4, G4, A4
         printf(
             "T,%d,%d,%d,%d,%d,%d\n",
             (int)touched[0],

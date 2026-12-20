@@ -1,5 +1,5 @@
 # Diagnostics
 
-The firmware prints one `RAW:` diagnostic line containing six smoothed touch values before each serial control frame. Use these values to tune `TOUCH_THRESHOLD` when an electrode does not reliably change state.
+The firmware prints RAW smoothed values before each T frame. Use a serial monitor at 115200 baud to inspect them, then close the monitor before connecting the browser.
 
-The host controller logs the most recent electrode state and the three actuator targets twice per second.
+In the piano, six meters show normalized electrode levels. Connection status distinguishes raw dynamics, T-only input and stale data. Adjust the browser threshold if untouched electrodes sound or touches are not detected. Graphics failures appear in the browser console and expose a fallback message while the note buttons remain playable.

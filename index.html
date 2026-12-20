@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101b1b"><title>Touch Piano · Dotknij dźwięku</title></head>
+<body>
+  <main>
+    <header><a class="brand" href="/">touch<span>piano</span><i>●</i></a><span class="tag">ESP32 × THREE.JS</span></header>
+    <section class="intro"><p class="eyebrow">MAŁY INSTRUMENT. WIELKA FRAJDA.</p><h1>Dotknij.<br><em>Usłysz.</em></h1><p>Sześć elektrod, cała gama możliwości.<br>Zamień swój dotyk w muzykę.</p></section>
+    <section class="instrument" aria-label="Interaktywne pianino 3D">
+      <div class="instrument-top"><span><i class="live-dot"></i> TWOJE PIANINO</span><span id="current-note" aria-live="off">Zagraj pierwszy dźwięk</span></div>
+      <div id="stage"><p id="graphics-error" hidden>Nie udało się uruchomić grafiki 3D. Nadal możesz grać przyciskami poniżej.</p></div>
+      <div id="note-buttons" aria-label="Klawisze pianina"></div>
+      <p class="hint">Dotykaj klawiszy lub graj: <kbd>A</kbd> <kbd>W</kbd> <kbd>S</kbd> <kbd>E</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>T</kbd> <kbd>G</kbd> <kbd>Y</kbd> <kbd>H</kbd> <kbd>U</kbd> <kbd>J</kbd> <kbd>K</kbd></p>
+    </section>
+    <section class="controls">
+      <div class="connection"><span class="eyebrow">01 / POŁĄCZENIE</span><h2>Od palca do dźwięku.</h2><p id="serial-status" role="status">Graj na ekranie lub podłącz elektrody ESP32.</p><button id="connect" class="primary">Podłącz ESP32 <span>↗</span></button></div>
+      <div class="dynamics"><span class="eyebrow">02 / EKSPRESJA</span><h2>Twój dotyk ma znaczenie.</h2><p>Większy sygnał elektrody — głośniejszy dźwięk.<br>Na ekranie: dół klawisza gra mocniej.</p><label for="volume">Głośność <output id="volume-value">65%</output></label><input id="volume" type="range" min="0" max="100" value="65"><label for="threshold">Próg dotyku ESP32 <output id="threshold-value">500</output></label><input id="threshold" type="range" min="100" max="2000" step="10" value="500"></div>
+    </section>
+    <section class="electrodes"><div class="electrode-heading"><span class="eyebrow">SZEŚĆ PUNKTÓW KONTAKTU</span><span>Poziom sygnału na żywo</span></div><div id="meters"></div></section>
+    <footer><span>Stworzone do dotykania.</span><span>Bez sampli. Dźwięk syntezowany na żywo.</span></footer>
+  </main><script type="module" src="/web/main.js"></script>
+</body>
+</html>

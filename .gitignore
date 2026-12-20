@@ -19,3 +19,12 @@ mujoco_menagerie/
 
 # Ada Library Information
 *.ali
+
+# Web application
+node_modules/
+dist/
+test-results/
+playwright-report/
+
+# Local Vercel project settings
+.vercel/

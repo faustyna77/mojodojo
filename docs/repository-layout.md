@@ -1,9 +1,11 @@
 # Repository layout
 
-- `src/main.c` — ESP32 touch-sensor firmware.
-- `src/CMakeLists.txt` and `CMakeLists.txt` — ESP-IDF build configuration.
-- `platformio.ini` — PlatformIO target configuration.
-- `TouchBot/main.py` — serial-to-MuJoCo host controller.
-- `docs/` — hardware, protocol, and setup documentation.
+- `index.html`, `web/` — Three.js piano, Web Audio synthesis, Web Serial and styles.
+- `package.json`, `package-lock.json` — web dependencies and development/build/test commands.
+- `tests/`, `playwright.config.js` — browser integration tests.
+- `src/main.c` — ESP32 touch firmware.
+- `src/CMakeLists.txt`, `CMakeLists.txt`, `platformio.ini` — ESP-IDF / PlatformIO configuration.
+- `TouchBot/main.py` — optional compatibility launcher for the web application.
+- `docs/` — setup, firmware, protocol and application documentation.
 
-Build artifacts, virtual environments, IDE state, and MuJoCo Menagerie assets are excluded from version control.
+Generated builds, node_modules, test reports and local environments are excluded from Git.

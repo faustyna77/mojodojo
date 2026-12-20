@@ -1,5 +1,5 @@
-# MuJoCo simulator dependency
+# Three.js piano
 
-`TouchBot/main.py` loads `mujoco_menagerie/franka_emika_panda/scene.xml` from the repository root. The model assets are deliberately not vendored in this repository because the local `mujoco_menagerie` checkout is an independent 2.6 GB Git repository.
+The Franka / MuJoCo simulator has been replaced with a piano modeled directly in Three.js. No robot XML or external model assets are loaded. Start it with `npm run dev`.
 
-Clone the MuJoCo Menagerie repository next to this project as `mujoco_menagerie/` before running the controller. Install `mujoco` and `pyserial` in a local virtual environment; do not commit that environment.
+WebGL 2 renders the piano; accessible note buttons remain usable if graphics initialization fails. Web Audio synthesizes sound locally without downloading instrument samples. System fonts keep the interface independent of external font services.

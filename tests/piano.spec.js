@@ -37,15 +37,26 @@ test('renders Three.js and plays/releases keyboard chords and pointer notes', as
   await expect(page.locator('#current-note')).toHaveText('Zagraj pierwszy dźwięk');
   await page.keyboard.up('f');
   // Hit actual 3D white and black key surfaces, including glissando.
-  const box = await page.locator('#stage canvas').boundingBox();
-  const scale = box.height / 3.6;
-  await page.mouse.move(box.x + box.width / 2 - 3.745 * scale, box.y + box.height / 2 + 0.52 * scale);
+  const canvas = page.locator('#stage canvas');
+  await canvas.scrollIntoViewIfNeeded();
+  const keyPoint = note => canvas.evaluate((element, n) => element.keyPoint(n), note);
+  const c4 = await keyPoint(0);
+  await page.mouse.move(c4.x, c4.y);
   await page.mouse.down();
   await expect(page.locator('#current-note')).toHaveText('C4');
-  await page.mouse.move(box.x + box.width / 2 - 3.21 * scale, box.y + box.height / 2 - 0.66 * scale);
+  const cSharp = await keyPoint(1);
+  await page.mouse.move(cSharp.x, cSharp.y);
   await expect(page.locator('#current-note')).toHaveText('C♯4');
   await page.mouse.up();
   await expect(page.locator('#current-note')).toHaveText('Zagraj pierwszy dźwięk');
+  // Dragging the background orbits the camera without playing.
+  const box = await canvas.boundingBox();
+  await page.mouse.move(box.x + 8, box.y + 8);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 150, box.y + 60, { steps: 5 });
+  await page.mouse.up();
+  await expect(page.locator('#current-note')).toHaveText('Zagraj pierwszy dźwięk');
+  expect((await keyPoint(0)).x).not.toBeCloseTo(c4.x, 0);
   expect(errors).toEqual([]);
 });
 

@@ -6,6 +6,7 @@ import { ELECTRODES, GPIOS, NOTES, SHORTCUTS, LineBuffer, touchLevel } from './p
 const audio = new PianoAudio();
 const active = new Map();
 const pointers = new Set();
+const drags = new Map();
 const status = document.querySelector('#serial-status');
 const connect = document.querySelector('#connect');
 const meters = document.querySelector('#meters');
@@ -65,11 +66,18 @@ try {
   piano = createPiano(document.querySelector('#stage'));
   piano.canvas.addEventListener('pointerdown', event => {
     event.preventDefault(); piano.canvas.setPointerCapture(event.pointerId);
-    pointers.add(event.pointerId);
     const hit = piano.hit(event);
-    if (hit) void press(`pointer:${event.pointerId}`, hit.note, event.pointerType === 'pen' ? Math.max(0.08, event.pressure) : hit.level);
+    if (!hit) { drags.set(event.pointerId, event); return; }
+    pointers.add(event.pointerId);
+    void press(`pointer:${event.pointerId}`, hit.note, event.pointerType === 'pen' ? Math.max(0.08, event.pressure) : hit.level);
   });
   piano.canvas.addEventListener('pointermove', event => {
+    const last = drags.get(event.pointerId);
+    if (last) {
+      piano.rotate(event.clientX - last.clientX, event.clientY - last.clientY);
+      drags.set(event.pointerId, event);
+      return;
+    }
     if (!pointers.has(event.pointerId)) return;
     const hit = piano.hit(event);
     if (hit) void press(`pointer:${event.pointerId}`, hit.note, event.pointerType === 'pen' ? Math.max(0.08, event.pressure) : hit.level);
@@ -80,7 +88,7 @@ try {
   console.error('Piano renderer:', error);
 }
 for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-  window.addEventListener(type, event => { pointers.delete(event.pointerId); release(`pointer:${event.pointerId}`); });
+  window.addEventListener(type, event => { pointers.delete(event.pointerId); drags.delete(event.pointerId); release(`pointer:${event.pointerId}`); });
 }
 window.addEventListener('keydown', event => {
   if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || /INPUT|BUTTON|TEXTAREA|SELECT/.test(event.target.tagName)) return;

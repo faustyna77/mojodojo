@@ -17,6 +17,40 @@ Otwórz adres localhost podany przez Vite. Nie otwieraj pliku HTML bezpośrednio
 - **Klawiatura:** A W S E D F T G Y H U J K odpowiada C4–C5, z półtonami.
 - **ESP32:** kliknij „Podłącz ESP32” w Chrome/Edge na komputerze i wybierz port USB. Web Serial wymaga localhost lub HTTPS. Zamknij monitor portu szeregowego przed połączeniem. Dźwięk włącza się po pierwszej interakcji.
 
+## Podłączenie ESP32 krok po kroku
+
+Kod płytki znajduje się w [`src/main.c`](src/main.c) (ESP-IDF), a konfiguracja w [`platformio.ini`](platformio.ini). Nie potrzebujesz bazy danych, MQTT ani Wi-Fi: przeglądarka czyta płytkę przez USB (Web Serial), także na stronie [mojodojo-tau.vercel.app](https://mojodojo-tau.vercel.app).
+
+### Co przygotować
+
+- ESP32 DevKit V1 (inne warianty, np. S2 i S3, mają inne czujniki dotyku i ten kod nie jest dla nich przeznaczony).
+- Kabel USB przesyłający dane, nie tylko ładujący.
+- Sześć elektrod (np. kawałki folii aluminiowej lub miedzianej) i przewody.
+- [PlatformIO](https://platformio.org/install): rozszerzenie do VS Code lub narzędzie `pio`.
+- Chrome lub Edge na komputerze.
+
+### Kroki
+
+1. Odłącz płytkę i połącz elektrody z GPIO 4, 13, 14, 27, 32 i 33 (nuty C4–A4, tabela niżej). Elektrody nie mogą się stykać.
+2. Pobierz kod:
+
+   ```sh
+   git clone https://github.com/faustyna77/mojodojo.git
+   cd mojodojo
+   ```
+
+3. Podłącz płytkę i wgraj program: `pio run -t upload` (w VS Code przycisk **Upload**).
+4. Sprawdź pomiary: `pio device monitor`. Powinny pojawiać się linie `RAW: ...` i `T,...`, a po dotknięciu elektrody jej wartość powinna spaść.
+5. **Zamknij monitor** (Ctrl+C), bo zajmuje port.
+6. Otwórz [stronę pianina](https://mojodojo-tau.vercel.app), kliknij **Podłącz ESP32** i wybierz port płytki.
+
+### Gdy coś nie działa
+
+- **Nie widać portu:** spróbuj innego kabla i zainstaluj sterownik układu USB na płytce (CP210x lub CH340). W Linuksie użytkownik może potrzebować grupy `dialout`.
+- **Wgrywanie zatrzymuje się na „Connecting...”:** przytrzymaj przycisk **BOOT** na płytce, aż zacznie się zapis.
+- **Nuty grają same:** zmniejsz suwak **Próg dotyku ESP32** i skróć przewody.
+- **Dotyk nie działa:** zwiększ próg powyżej wartości `RAW` odczytywanej przy dotknięciu, ale poniżej wartości bez dotyku.
+
 ## Elektrody i dynamika
 
 | GPIO | Kanał ESP32 | Nuta |

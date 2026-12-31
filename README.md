@@ -2,6 +2,8 @@
 
 Interaktywne pianino 3D w Three.js zastępujące symulację robota Franka w MuJoCo. Graj dotykiem, myszą, klawiaturą lub sześcioma elektrodami ESP32. Dźwięk jest syntezowany lokalnie przez Web Audio; poziom sygnału elektrody steruje głośnością nuty. Można grać akordy.
 
+![Trójwymiarowy fortepian](docs/images/fortepian.png)
+
 ## Uruchomienie
 
 Wymagany Node.js 22.12+ (lub 20.19+).
@@ -21,6 +23,8 @@ Otwórz adres localhost podany przez Vite. Nie otwieraj pliku HTML bezpośrednio
 
 Kod płytki znajduje się w [`src/main.c`](src/main.c) (ESP-IDF), a konfiguracja w [`platformio.ini`](platformio.ini). Nie potrzebujesz bazy danych, MQTT ani Wi-Fi: przeglądarka czyta płytkę przez USB (Web Serial), także na stronie [mojodojo-tau.vercel.app](https://mojodojo-tau.vercel.app).
 
+![Pięć kroków podłączenia](docs/images/kroki.svg)
+
 ### Co przygotować
 
 - ESP32 DevKit V1 (inne warianty, np. S2 i S3, mają inne czujniki dotyku i ten kod nie jest dla nich przeznaczony).
@@ -32,6 +36,9 @@ Kod płytki znajduje się w [`src/main.c`](src/main.c) (ESP-IDF), a konfiguracja
 ### Kroki
 
 1. Odłącz płytkę i połącz elektrody z GPIO 4, 13, 14, 27, 32 i 33 (nuty C4–A4, tabela niżej). Elektrody nie mogą się stykać.
+
+   ![Schemat połączeń ESP32 z elektrodami](docs/images/schemat.svg)
+
 2. Pobierz kod:
 
    ```sh
@@ -43,6 +50,8 @@ Kod płytki znajduje się w [`src/main.c`](src/main.c) (ESP-IDF), a konfiguracja
 4. Sprawdź pomiary: `pio device monitor`. Powinny pojawiać się linie `RAW: ...` i `T,...`, a po dotknięciu elektrody jej wartość powinna spaść.
 5. **Zamknij monitor** (Ctrl+C), bo zajmuje port.
 6. Otwórz [stronę pianina](https://mojodojo-tau.vercel.app), kliknij **Podłącz ESP32** i wybierz port płytki.
+
+   ![Przycisk „Podłącz ESP32” na stronie](docs/images/polaczenie.png)
 
 ### Gdy coś nie działa
 
